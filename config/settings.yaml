@@ -1,0 +1,23 @@
+orchestrator:
+  max_repair_rounds: 3
+  max_tokens_per_run: 120000
+  max_cost_usd_per_run: 2.50
+  workspaces_dir: "./workspaces"
+  kill_switch_file: "./workspaces/.kill_switch"
+
+llm:
+  default_provider: mock
+  bedrock_region: ap-southeast-1
+  bedrock_model_id: anthropic.claude-3-5-sonnet-20241022-v2:0
+  anthropic_model: claude-3-5-sonnet-20241022
+  openai_model: gpt-4o-mini
+
+oidc:
+  issuer: "http://localhost:8080/realms/aba-platform"
+  audience: "aba-builder-api"
+  jwks_url: "http://localhost:8080/realms/aba-platform/protocol/openid-connect/certs"
+  token_endpoint: "http://localhost:8080/realms/aba-platform/protocol/openid-connect/token"
+  device_auth_endpoint: "http://localhost:8080/realms/aba-platform/protocol/openid-connect/auth/device"
+  web_client_id: "aba-web-ui"
+  cli_client_id: "aba-cli"
+  max_machine_token_ttl_seconds: 900

@@ -1,0 +1,90 @@
+{
+  "realm": "aba-platform",
+  "enabled": true,
+  "sslRequired": "external",
+  "accessTokenLifespan": 900,
+  "groups": [
+    { "name": "requester" },
+    { "name": "architect" },
+    { "name": "release-manager" },
+    { "name": "admin" },
+    { "name": "viewer" },
+    { "name": "member" },
+    { "name": "employee" },
+    { "name": "manager" },
+    { "name": "finance-admin" },
+    { "name": "guest" },
+    { "name": "host" },
+    { "name": "facility-admin" }
+  ],
+  "users": [
+    {
+      "username": "requester.demo",
+      "enabled": true,
+      "email": "requester@demo.example",
+      "groups": ["requester"],
+      "credentials": [{ "type": "password", "value": "demo-local-only", "temporary": false }]
+    },
+    {
+      "username": "architect.demo",
+      "enabled": true,
+      "email": "architect@demo.example",
+      "groups": ["architect"],
+      "credentials": [{ "type": "password", "value": "demo-local-only", "temporary": false }]
+    },
+    {
+      "username": "release.demo",
+      "enabled": true,
+      "email": "release@demo.example",
+      "groups": ["release-manager"],
+      "credentials": [{ "type": "password", "value": "demo-local-only", "temporary": false }]
+    },
+    {
+      "username": "admin.demo",
+      "enabled": true,
+      "email": "admin@demo.example",
+      "groups": ["admin", "requester", "architect", "release-manager"],
+      "credentials": [{ "type": "password", "value": "demo-local-only", "temporary": false }]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "aba-web-ui",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "attributes": { "pkce.code.challenge.method": "S256" },
+      "redirectUris": ["http://localhost:8501/*"],
+      "webOrigins": ["http://localhost:8501"]
+    },
+    {
+      "clientId": "aba-cli",
+      "publicClient": true,
+      "oauth2DeviceAuthorizationGrantEnabled": true,
+      "standardFlowEnabled": false
+    },
+    {
+      "clientId": "requirements-agent",
+      "serviceAccountsEnabled": true,
+      "publicClient": false,
+      "secret": "local-dev-only-rotate-in-prod"
+    },
+    {
+      "clientId": "architect-agent",
+      "serviceAccountsEnabled": true,
+      "publicClient": false,
+      "secret": "local-dev-only-rotate-in-prod"
+    },
+    {
+      "clientId": "backend-developer-agent",
+      "serviceAccountsEnabled": true,
+      "publicClient": false,
+      "secret": "local-dev-only-rotate-in-prod"
+    },
+    {
+      "clientId": "verifier-agent",
+      "serviceAccountsEnabled": true,
+      "publicClient": false,
+      "secret": "local-dev-only-rotate-in-prod"
+    }
+  ]
+}

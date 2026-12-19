@@ -1,0 +1,24 @@
+allowed_commands:
+  - ruff
+  - mypy
+  - pytest
+  - bandit
+  - pip-audit
+  - eslint
+  - gitleaks
+  - trivy
+  - python
+  - npm
+
+allowed_network_hosts:
+  - pypi.org
+  - files.pythonhosted.org
+  - registry.npmjs.org
+
+blocking_checks:
+  - ruff
+  - mypy
+  - pytest
+  - contract_tests
+  - auth_negative_tests
+  - bandit

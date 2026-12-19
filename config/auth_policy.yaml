@@ -1,0 +1,60 @@
+checkpoint_roles:
+  requirements:
+    - requester
+    - admin
+  architecture:
+    - architect
+    - admin
+  release:
+    - release-manager
+    - admin
+
+machine_clients:
+  requirements-agent:
+    scopes:
+      - aba:requirements
+  architect-agent:
+    scopes:
+      - aba:architect
+  frontend-developer-agent:
+    scopes:
+      - aba:build:frontend
+  backend-developer-agent:
+    scopes:
+      - aba:build:backend
+  database-engineer-agent:
+    scopes:
+      - aba:build:db
+  test-engineer-agent:
+    scopes:
+      - aba:build:test
+  devops-engineer-agent:
+    scopes:
+      - aba:build:devops
+  integrator-agent:
+    scopes:
+      - aba:integrate
+  verifier-agent:
+    scopes:
+      - aba:verify
+  reviewer-agent:
+    scopes:
+      - aba:review
+  release-agent:
+    scopes:
+      - aba:release
+
+agent_file_scopes:
+  frontend_developer:
+    - "frontend/**"
+  backend_developer:
+    - "services/**"
+  database_engineer:
+    - "db/**"
+  test_engineer:
+    - "tests/**"
+  devops_engineer:
+    - "infra/**"
+    - "k8s/**"
+    - "docker-compose.yml"
+    - "Dockerfile*"
