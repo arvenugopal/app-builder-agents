@@ -1,0 +1,63 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: aba
+      POSTGRES_USER: aba_demo
+      POSTGRES_PASSWORD: aba_demo_local_only
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aba_demo -d aba"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:25.0
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin_local_only
+    volumes:
+      - ./infra/keycloak/realm-export.json:/opt/keycloak/data/import/realm-export.json:ro
+    ports:
+      - "8080:8080"
+
+  platform-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.platform
+    environment:
+      ABA_LLM_PROVIDER: mock
+      ABA_DATABASE_URL: postgresql+psycopg://aba_demo:aba_demo_local_only@postgres:5432/aba
+      ABA_OIDC_ISSUER: http://keycloak:8080/realms/aba-platform
+      ABA_OIDC_AUDIENCE: aba-builder-api
+      ABA_OIDC_JWKS_URL: http://keycloak:8080/realms/aba-platform/protocol/openid-connect/certs
+      ABA_WORKSPACES_DIR: /app/workspaces
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+    volumes:
+      - workspaces:/app/workspaces
+
+  platform-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    environment:
+      ABA_API_URL: http://platform-api:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      - platform-api
+
+volumes:
+  pgdata:
+  workspaces:
