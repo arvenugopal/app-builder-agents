@@ -149,3 +149,4 @@ docker compose up --build
 1. **Keycloak:** `http://localhost:8080` (realm `aba-platform` auto-imported from [infra/keycloak/realm-export.json](infra/keycloak/realm-export.json)).
 2. **Web UI:** `http://localhost:8501` — submit a requirement with a `requester` token, watch the live run table, approve `requirements` (`requester`), `architecture` (`architect`), and `release` (`release-manager`), and verify the SHA-256 audit chain.
 3. **Platform Terraform (`dev` & `prod`):** Review AWS `ap-southeast-1` Cognito + Entra ID federation, RDS Postgres, SQS, ALB, ECS Fargate, KMS, and CloudTrail under [terraform/](terraform/) (validated in [.github/workflows/ci.yml](.github/workflows/ci.yml); never applied).
+4. **Optional Kubernetes / EKS Manifests:** Review the hardened `restricted` Pod Security Standard manifests (`namespace`, `configmap`, `platform-api`, `platform-ui`, `networkpolicy`, `ingress`, `kustomization`) under [k8s/](k8s/).

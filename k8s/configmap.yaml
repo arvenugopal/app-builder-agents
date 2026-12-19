@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: aba-oidc-config
+  namespace: aba-platform
+data:
+  ABA_LLM_PROVIDER: "bedrock"
+  ABA_OIDC_ISSUER: "https://cognito-idp.ap-southeast-1.amazonaws.com/REPLACE_USER_POOL_ID"
+  ABA_OIDC_AUDIENCE: "REPLACE_WEB_CLIENT_ID"
+  ABA_OIDC_JWKS_URL: "https://cognito-idp.ap-southeast-1.amazonaws.com/REPLACE_USER_POOL_ID/.well-known/jwks.json"
+  ABA_API_URL: "http://aba-platform-api.aba-platform.svc.cluster.local:8000"
+  ABA_WORKSPACES_DIR: "/app/workspaces"
