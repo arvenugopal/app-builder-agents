@@ -34,8 +34,9 @@ jobs:
       - name: Security scan (bandit)
         run: bandit -r src -ll
 
+      # CVE-2026-137940 (Pillow) has no fixed release yet. Remove this ignore once Pillow ships a fix.
       - name: Dependency audit (pip-audit)
-        run: pip-audit --skip-editable
+        run: pip-audit --skip-editable --ignore-vuln CVE-2026-137940
 
       - name: Run unit and integration tests
         run: pytest -v --cov=aba --cov-report=term-missing
